@@ -23,12 +23,12 @@
   const vt = $('#videoTrack');
   if (vt) vt.innerHTML = VIDEOS.map(([n], i) => `
     <div class="slide">${noEmbed ? `<a class="card vcard" href="https://vimeo.com/${VIDEOS[i][1]}" target="_blank" rel="noopener">` : `<button class="card vcard" data-video="${i}">`}
-      <span class="vcard__ph"><img src="${I(`img/video-${i + 1}.webp?v=202612160850`)}" alt="${n}" loading="lazy"><span class="play"></span></span>
+      <span class="vcard__ph"><img src="${I(`img/video-${i + 1}.webp?v=202612161016`)}" alt="${n}" loading="lazy"><span class="play"></span></span>
       <span class="vcard__t"><b>${n}</b><span>${noEmbed ? 'Смотреть на Vimeo' : 'Отзыв об обучении'}</span></span>
     ${noEmbed ? '</a>' : '</button>'}</div>`).join('');
 
   /* ---------- галереи документов ---------- */
-  const range = (p, n, cap) => Array.from({ length: n }, (_, i) => ({ src: I(`img/${p}-${i + 1}.webp?v=202612160850`), cap: `${cap}, стр. ${i + 1} из ${n}` }));
+  const range = (p, n, cap) => Array.from({ length: n }, (_, i) => ({ src: I(`img/${p}-${i + 1}.webp?v=202612161016`), cap: `${cap}, стр. ${i + 1} из ${n}` }));
   const GALLERIES = {
     diploma: [
       { src: I('img/diploma-sample.webp?v=8fa4e74c'), cap: 'Образец диплома о профессиональной переподготовке' },
@@ -97,6 +97,7 @@
   document.addEventListener('click', e => {
     const g = e.target.closest('[data-gallery]');
     if (g) { e.preventDefault(); open(GALLERIES[g.dataset.gallery], +(g.dataset.index || 0)); return; }
+    if (e.target.closest('[data-promo]')) { open([{ video: '1095222959', cap: 'Как стать психологом в 2027 году' }]); return; }
     const v = e.target.closest('[data-video]');
     if (v) { open(GALLERIES.video, +v.dataset.video); return; }
     if (e.target.closest('[data-policy]')) {
